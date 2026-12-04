@@ -1870,21 +1870,34 @@ dialog::backdrop { background: var(--dim); }
   function countChecks() { var n = Array.prototype.filter.call(checks, function (c) { return c.checked; }).length; checkCount.textContent = checks.length + "개 중 " + n + "개 확인했어요" + (n === checks.length ? " — 출시해도 좋아요" : ""); }
   checks.forEach(function (c) { c.addEventListener("change", countChecks); });
 
-  /* ── 지금 보는 구역 ── */
+  /* ── 지금 보는 구역: 스크롤 위치로 계산 (위로 올라갈 때도 맞게) ── */
   var nav = document.querySelector(".nav"), links = Array.prototype.slice.call(nav.querySelectorAll("a"));
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      links.forEach(function (a) { if (a.getAttribute("href") === "#" + en.target.id) { a.setAttribute("aria-current", "true"); if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = a.offsetLeft - 24; } else a.removeAttribute("aria-current"); });
+  var secs = Array.prototype.slice.call(document.querySelectorAll("section.sec[id]")), spyQueued = false, spyId = "";
+  function spy() {
+    spyQueued = false;
+    var line = Math.max(140, window.innerHeight * 0.35), cur = secs[0];
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s; });
+    var last = secs[secs.length - 1];
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && last.getBoundingClientRect().top < window.innerHeight * 0.6) cur = last;
+    if (cur.id === spyId) return;
+    spyId = cur.id;
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + spyId) {
+        a.setAttribute("aria-current", "true");
+        var l = a.offsetLeft - nav.offsetLeft;
+        if (l < nav.scrollLeft || l + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = l - 24;
+      } else a.removeAttribute("aria-current");
     });
-  }, { rootMargin: "-120px 0px -60% 0px" });
-  document.querySelectorAll("section.sec[id]").forEach(function (s) { io.observe(s); });
+  }
+  function queueSpy() { if (!spyQueued) { spyQueued = true; window.requestAnimationFrame(spy); } }
+  window.addEventListener("scroll", queueSpy, { passive: true });
+  window.addEventListener("resize", queueSpy);
 
   /* ── 시작 ── */
   mark("data-contrast-set", contrastNow());
   applyTheme(theme);
   applyDensity(root.classList.contains("dense") ? "dense" : "round");
-  motionNote(); renderBp(); renderSearch(); renderPager(); countChecks();
+  motionNote(); renderBp(); renderSearch(); renderPager(); countChecks(); spy();
 })();
 </script>
 </body>
