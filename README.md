@@ -14,7 +14,7 @@ DOTCI · PELOVA · 코디세이 Q&A · 감정 일기장 · 포트폴리오에서
 
 - 버전: **v2** (2026-12-04) · 목표: **WCAG 2.2 AA** (글자 4.5:1, 테두리·아이콘 3:1, 누르는 곳 44px)
 - 테마: 밝게 · 어둡게 · 무채색 · 고대비 / 모서리: 둥근 앱형 · 각진 정보형
-- 공개 범위: 저장소는 **비공개**, 견본 페이지(`docs/`)만 GitHub Pages로 공개
+- 라이선스: **CC BY 4.0** — 자유롭게 쓰되 출처(Sanguk Jeon, 전상욱)를 밝혀 주세요 ([아래](#라이선스))
 
 <p>
   <img src="screenshots/light.png" width="420" alt="견본 페이지 첫 화면 — 의미 토큰과 대비">
@@ -35,6 +35,7 @@ DOTCI · PELOVA · 코디세이 Q&A · 감정 일기장 · 포트폴리오에서
 4. [폴더 구조](#폴더-구조)
 5. [고치는 순서](#고치는-순서)
 6. [버전 기록](#버전-기록)
+7. [라이선스](#라이선스)
 
 ## 핵심 원칙
 
@@ -94,6 +95,7 @@ sanguk-design/
 ├─ README.md            ← 이 파일
 ├─ SANGUK-DESIGN.md     ← 디자인 규칙 (원본)
 ├─ tokens.css           ← §13을 꺼낸 CSS 변수 (복사해서 쓰기)
+├─ LICENSE              ← CC BY 4.0
 ├─ screenshots/         ← README 그림
 └─ docs/                ← GitHub Pages로 공개되는 폴더
    ├─ index.html        ← 견본 페이지 (tokens.css를 안에 그대로 넣음)
@@ -117,3 +119,17 @@ sanguk-design/
 | v1 | 2026-12-04 | 다섯 프로젝트의 디자인 규칙을 하나로 모음. 로고·마스코트 등 서비스 고유 요소는 뺌 |
 
 참고한 디자인 시스템은 **시각 언어와 접근성 규칙만** 참고했고, 그 시스템의 이름·로고·전용 글꼴·브랜드 색·도메인 흐름은 가져오지 않았습니다.
+
+## 라이선스
+
+이 저장소의 문서·토큰·견본 페이지는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko)을 따릅니다. 전문은 [LICENSE](LICENSE)에 있어요.
+
+- 상업적으로 쓰거나 고쳐 써도 돼요.
+- 쓸 때는 **출처**와 **라이선스**를 밝히고, 고쳤다면 고쳤다고 적어 주세요. 예:
+
+  ```
+  전상욱 디자인 v2 — Sanguk Jeon (전상욱), CC BY 4.0
+  https://github.com/sangukjeon/sanguk-design
+  ```
+
+- 견본 페이지가 쓰는 글꼴 Pretendard는 SIL Open Font License 1.1을 따르며, 이 라이선스에 포함되지 않아요.
